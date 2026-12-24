@@ -4,11 +4,34 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title></title>
+    <title>Ticket List</title>
+    <link href="Content/bootstrap.min.css" rel="stylesheet" />
+<style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; margin: 0; }
+    form { max-width: 1100px; margin: 24px auto; background: #fff; padding: 24px 28px;
+           border: 1px solid #dee2e6; border-radius: 8px; }
+    h1, h2 { font-size: 28px; margin: 0 0 16px 0; }
+    select { padding: 6px 10px; margin: 0 8px 14px 0; border: 1px solid #ced4da;
+             border-radius: 6px; background: #fff; font-size: 15px; }
+    input[type=submit], button { padding: 6px 16px; border: 0; border-radius: 6px;
+             background: #0d6efd; color: #fff; cursor: pointer; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th { background: #f1f3f5; text-align: left; padding: 10px; border: 1px solid #dee2e6; }
+    td { padding: 9px 10px; border: 1px solid #dee2e6; }
+    tr:nth-child(even) td { background: #f8f9fa; }
+    tr:hover td { background: #eef4ff; }
+    a { color: #0d6efd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+</style>
 </head>
 <body>
     <form id="form1" runat="server">
         <div>
+            <p>
+    <a href="SubmitTicket.aspx">Submit Ticket</a> |
+    <a href="TicketList.aspx">Ticket List</a> |
+    <a href="Reports.aspx">Reports</a>
+</p>
             
 <h2>All Support Tickets</h2>
 
