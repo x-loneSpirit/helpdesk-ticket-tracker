@@ -29,6 +29,7 @@
 
                     <asp:TextBox ID="txtTitle"
                         runat="server"
+                        ValidateRequestMode="Disabled"
                         CssClass="form-control"
                         MaxLength="150" />
 
@@ -44,6 +45,7 @@
 
                     <asp:TextBox ID="txtDescription"
                         runat="server"
+                        ValidateRequestMode="Disabled"
                         TextMode="MultiLine"
                         Rows="5"
                         MaxLength="2000"

@@ -58,7 +58,7 @@
 
             <div class="mb-3 mt-3">
                 <label>Add Comment</label>
-                <asp:TextBox ID="txtComment" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="3" />
+                <asp:TextBox ID="txtComment" runat="server" ValidateRequestMode="Disabled" CssClass="form-control" TextMode="MultiLine" Rows="3" />
             </div>
             <asp:Button ID="btnAddComment" runat="server" Text="Add Comment" CssClass="btn btn-secondary" OnClick="btnAddComment_Click" />
         </div>

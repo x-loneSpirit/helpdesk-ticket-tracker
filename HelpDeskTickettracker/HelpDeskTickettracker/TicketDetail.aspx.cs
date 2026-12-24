@@ -77,7 +77,7 @@ namespace HelpDeskTickettracker
                     lblTitle.Text = Server.HtmlEncode(reader["Title"].ToString());
                     lblDescription.Text = Server.HtmlEncode(reader["Description"].ToString());
                     lblCategory.Text = Server.HtmlEncode(reader["CategoryName"].ToString());
-                    lblPriority.Text = reader["Priority"].ToString();   // unchanged
+                    lblPriority.Text = reader["Priority"].ToString();   
                     lblSubmittedBy.Text = Server.HtmlEncode(reader["SubmittedByName"].ToString());
                     lblCreated.Text = Convert.ToDateTime(reader["CreatedDate"]).ToString("yyyy-MM-dd");
                     lblClosed.Text = reader["ClosedDate"] == DBNull.Value
