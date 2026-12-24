@@ -13,7 +13,22 @@ namespace HelpDeskTickettracker
             if (!IsPostBack)
             {
                 lblMessage.Text = "";
+                LoadCategories();
             }
+        }
+
+        private void LoadCategories()
+        {
+            using (var con = new SqlConnection(ConfigurationManager.ConnectionStrings["HelpDesk"].ConnectionString))
+            using (var cmd = new SqlCommand("SELECT CategoryID, CategoryName FROM Categories ORDER BY CategoryID", con))
+            {
+                con.Open();
+                ddlCategory.DataSource = cmd.ExecuteReader();
+                ddlCategory.DataTextField = "CategoryName";
+                ddlCategory.DataValueField = "CategoryID";
+                ddlCategory.DataBind();
+            }
+            ddlCategory.Items.Insert(0, new System.Web.UI.WebControls.ListItem("-- Select Category --", ""));
         }
 
         protected void btnSubmit_Click(object sender, EventArgs e)
@@ -32,10 +47,18 @@ namespace HelpDeskTickettracker
                 return;
             }
 
+
             // Validate description
             if (string.IsNullOrWhiteSpace(description))
             {
                 lblMessage.Text = "Please enter a description.";
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return;
+            }
+
+            if (description.Length > 2000)
+            {
+                lblMessage.Text = "Descriptions are limited to 2000 characters.";
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }

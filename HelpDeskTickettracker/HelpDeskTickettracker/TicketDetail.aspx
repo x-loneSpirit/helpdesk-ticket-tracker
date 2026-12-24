@@ -48,9 +48,9 @@
             <asp:Repeater ID="rptComments" runat="server">
                 <ItemTemplate>
                     <div class="border rounded p-2 mb-2">
-                        <strong><%# Eval("Name") %></strong>
+                        <strong><%#: Eval("Name") %></strong>
                         <span class="text-muted"><%# Eval("CreatedDate", "{0:yyyy-MM-dd HH:mm}") %></span>
-                        <div><%# Eval("CommentText") %></div>
+                        <div><%#: Eval("CommentText") %></div>
                     </div>
                 </ItemTemplate>
             </asp:Repeater>

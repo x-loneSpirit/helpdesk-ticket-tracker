@@ -5,8 +5,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Submit Ticket</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet" />
+<link href="Content/bootstrap.min.css" rel="stylesheet" />
 </head>
 <body class="bg-light">
 
@@ -64,12 +63,6 @@
                         ID="ddlCategory"
                         runat="server"
                         CssClass="form-select">
-
-                        <asp:ListItem Text="-- Select Category --" Value="" />
-                        <asp:ListItem Text="Hardware" Value="1" />
-                        <asp:ListItem Text="Software" Value="2" />
-                        <asp:ListItem Text="Network" Value="3" />
-                        <asp:ListItem Text="Account Access" Value="4" />
 
                     </asp:DropDownList>
                 </div>

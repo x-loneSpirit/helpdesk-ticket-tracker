@@ -94,6 +94,7 @@
             DataField="Status"
             HeaderText="Status" />
 
+        <asp:BoundField DataField="AssignedTo" HeaderText="Assigned To" />
         <asp:HyperLinkField
             Text="View"
             DataNavigateUrlFields="TicketID"

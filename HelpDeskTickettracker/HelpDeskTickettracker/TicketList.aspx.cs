@@ -44,49 +44,47 @@ namespace HelpDeskTickettracker
         private void LoadTickets()
         {
             string sql = @"
-        SELECT
-            T.TicketID,
-            T.Title,
-            C.CategoryName,
-            U.Name AS SubmittedBy,
-            T.Priority,
-            T.Status
+SELECT
+    T.TicketID,
+    T.Title,
+    C.CategoryName,
+    U.Name AS SubmittedBy,
+    ISNULL(Tech.Name, 'Unassigned') AS AssignedTo,
+    T.Priority,
+    T.Status
 
-        FROM Tickets T
+FROM Tickets T
 
-        INNER JOIN Categories C
-            ON T.CategoryID = C.CategoryID
+INNER JOIN Categories C
+    ON T.CategoryID = C.CategoryID
 
-        INNER JOIN Users U
-            ON T.SubmittedBy = U.UserID
+INNER JOIN Users U
+    ON T.SubmittedBy = U.UserID
 
-        WHERE
-            (@Status = '' OR T.Status = @Status)
-            AND
-            (@CategoryID = 0 OR T.CategoryID = @CategoryID)
+LEFT JOIN Users Tech                         
+    ON T.AssignedTo = Tech.UserID
 
-        ORDER BY T.CreatedDate DESC";
+WHERE
+    (@Status = '' OR T.Status = @Status)
+    AND
+    (@CategoryID = 0 OR T.CategoryID = @CategoryID)
+
+ORDER BY T.CreatedDate DESC";
 
             using (SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["HelpDesk"].ConnectionString))
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.Add(
-                    "@Status", SqlDbType.NVarChar, 20
-                ).Value = ddlStatus.SelectedValue;
+                cmd.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value = ddlStatus.SelectedValue;
 
-                cmd.Parameters.Add(
-                    "@CategoryID", SqlDbType.Int
-                ).Value = string.IsNullOrEmpty(ddlCategory.SelectedValue)
-                    ? 0
-                    : Convert.ToInt32(ddlCategory.SelectedValue);
+                cmd.Parameters.Add("@CategoryID", SqlDbType.Int).Value =
+                    string.IsNullOrEmpty(ddlCategory.SelectedValue)
+                        ? 0
+                        : Convert.ToInt32(ddlCategory.SelectedValue);
 
-                using (SqlDataAdapter adapter =
-                    new SqlDataAdapter(cmd))
+                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                 {
                     DataTable dt = new DataTable();
-
                     adapter.Fill(dt);
-
                     gvTickets.DataSource = dt;
                     gvTickets.DataBind();
                 }
