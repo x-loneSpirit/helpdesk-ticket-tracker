@@ -1,0 +1,63 @@
+﻿# Help Desk Ticket Tracker
+## Project Scope
+A web-based IT help desk application that 
+allows users to submit technical support 
+requests and technicians to manage and resolve them.
+
+## Technical Stack
+- ASP.NET Web Forms
+- C#
+- Net Framework 4.8
+- Microsoft SQL Server
+- SQL Server Management Studio
+- Bootstrap 5
+- GitHub
+
+## Application Pages
+
+### 1. Submit Ticket
+- Enter ticket title
+- Enter problem description
+- Select category
+- Select priority
+- Submit ticket
+
+### 2. Ticket List
+- Display all tickets
+- Filter by status
+- Filter by category
+- Open individual tickets
+
+### 3. Ticket Detail
+- View ticket information
+- Update ticket status
+- Assign technician
+- Add comments
+- View comment history
+
+### 4. Reports
+- Tickets by status
+- Tickets by category
+- Tickets per technician
+- Average days to close
+
+## Database Tables
+
+1. Users
+2. Categories
+3. Tickets
+4. Comments
+
+## Security Requirements
+
+- Use parameterized SQL queries.
+- Validate user input.
+- Enforce foreign key constraints.
+- Restrict ticket assignments to technicians.
+- Keep credentials and secrets out of GitHub.
+
+## Project Limitations
+
+Initial version focuses exclusively
+on the four main application pages and
+their database functionality.
