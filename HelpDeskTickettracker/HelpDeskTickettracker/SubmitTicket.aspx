@@ -13,6 +13,11 @@
     <form id="form1" runat="server">
 
         <div class="container mt-5">
+            <p>
+                <a href="SubmitTicket.aspx">Submit Ticket</a> |
+                <a href="TicketList.aspx">Ticket List</a> |
+                <a href="Reports.aspx">Reports</a>
+            </p>
             <div class="card shadow p-4">
 
                 <h2>Submit a Support Ticket</h2>
